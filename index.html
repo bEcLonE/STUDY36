@@ -25,13 +25,18 @@ let j,n,s,a,done,time,timer,end
 function start(id){j=id;s=tests[j];a=[];done=[];time=Date.now();end=false;show(0);timer=setInterval(tick,1000)}
 function tick(){let t=Math.floor((Date.now()-time)/1000);document.querySelector('#time').textContent=[Math.floor(t/60),t%60].map(x=>String(x).padStart(2,'0')).join(':')}
 function finish(){if(done.filter(Boolean).length<s.length&&!confirm('Kết thúc bài? Các câu chưa gửi sẽ không được tính điểm.'))return;clearInterval(timer);end=true;a=a.map((x,i)=>done[i]?x:null);show(0)}
+function explanation(q){
+  const m=q.e.match(/^Đã đối chiếu GDH(?:_2)?\.MD (Chương [^:]+):\s*(.+)$/s)
+  const source=q.ref||(m?'Tham chiếu trong đề: '+m[1]:'')
+  return '<b>Lời giải:</b> '+esc(m?m[2]:q.e)+(source?'<div style="margin-top:10px;font-size:15px;color:#555975">'+esc(source)+'</div>':'')
+}
 function show(i){
 let moved=n!==i;n=i
 let q=s[n],k=q.k[0],locked=end||done[n],count=done.filter(Boolean).length,score=s.filter((v,r)=>a[r]===v.k[0]&&done[r]).length
 let elapsed=document.querySelector('#time')?.textContent
 main.innerHTML=`<div class="row"><strong><small>Phần ${j+1} · Giáo dục học</small><br>${names[j]}</strong><div class="bar">${end?'Đúng '+score+'/'+s.length+' câu':'Đã gửi '+count+'/'+s.length}<br><progress max="${s.length}" value="${end?score:count}"></progress></div><div>${clock} <b id="time">${elapsed||'00:00'}</b></div><button onclick="${end?'start(j)':'finish()'}">${end?'Làm lại':'Kết thúc'}</button></div>
 <section><small>Câu ${n+1} / ${s.length}</small><h2>${esc(q.t)}</h2>${q.o.map((x,r)=>`<button class="opt ${a[n]===r?'selected ':''}${locked?r===k?'good':a[n]===r?'bad':'':''}" aria-pressed="${a[n]===r}" ${locked?'disabled':''} onclick="a[n]=${r};show(n)">${esc(x)}</button>`).join('')}
-${locked?`<output><b style="color:${a[n]===k?'#087553':'#bc2850'}">${a[n]===k?'Chính xác!':a[n]==null?'Chưa trả lời':'Chưa chính xác'}</b><br><b>Đáp án đúng</b> · ${esc(q.o[k])}<br><b>Lời giải</b> · ${esc(q.e)}</output>`:''}</section>
+${locked?`<output><b style="color:${a[n]===k?'#087553':'#bc2850'}">${a[n]===k?'Chính xác!':a[n]==null?'Chưa trả lời':'Chưa chính xác'}</b><br><b>Đáp án đúng:</b> ${esc(q.o[k])}<br>${explanation(q)}</output>`:''}</section>
 <footer><button onclick="show(n-1)" ${n?'':'disabled'}>← Câu trước</button><button onclick="show(n+1)" ${n===s.length-1?'disabled':''}>Câu sau →</button>${locked?`<button class="primary" onclick="${end?'location.reload()':count===s.length?'finish()':'show(s.findIndex((_,r)=>!done[r]))'}">${end?'Trang chủ':count===s.length?'Xem kết quả':'Câu chưa gửi'}</button>`:`<button class="primary" ${a[n]==null?'disabled':''} onclick="done[n]=true;show(n)">Gửi câu trả lời</button>`}</footer>
 <details><summary>Danh sách câu hỏi</summary>${s.map((v,r)=>`<button class="${done[r]?a[r]===v.k[0]?'good':'bad':r===n||a[r]!=null?'active':''}" onclick="show(${r})">${r+1}</button>`).join('')}</details>`
 if(!end)tick();if(moved)scrollTo(0,0)
