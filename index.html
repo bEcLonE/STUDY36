@@ -12,8 +12,55 @@ h2{font-size:19px;line-height:1.4;margin:15px 0 17px;flex:1}.meta{font-size:14px
 button{cursor:pointer;font:600 15px "Segoe UI",Arial;border:0;border-radius:30px;background:#f2efff;color:#673de0;padding:12px 20px}button:hover,.primary,.active{background:#7042ed;color:white}button:disabled{cursor:default;opacity:.45}article button{display:flex;justify-content:center;gap:12px;align-items:center}
 .row,footer{justify-content:space-between;flex-wrap:wrap}progress{accent-color:#7142ef;width:100%;height:14px}.bar{flex:1;max-width:300px;min-width:100px;font-size:14px}section{background:#fafafd;margin:28px 0;padding:32px 9%;border-radius:14px}small{color:#73758c;font-size:15px}.opt{width:100%;text-align:left;background:white;color:#414561;border:1px solid #e6e6ee;padding:14px 20px;margin:6px 0;border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:400;font-size:16px;line-height:1.5}.opt:after{content:'';border:2px solid currentColor;border-radius:50%;min-width:13px;height:13px}.opt.selected:after{background:currentColor;box-shadow:inset 0 0 0 3px white}.opt:hover,.selected{background:#f1ecff;color:#6234da;border-color:#7142ef;box-shadow:inset 4px 0 #7142ef}.opt:disabled{opacity:1}.good,.good:hover{background:#def8ee;color:#087553;border-color:#26af86;box-shadow:none}.bad,.bad:hover{background:#ffe7ea;color:#ba2444;border-color:#ed7490;box-shadow:none}summary{cursor:pointer;color:#6941d8;margin-top:20px}details button{padding:8px;width:44px;margin:4px}output{display:block;padding:18px;background:white;border-radius:10px;margin-top:18px;line-height:1.7}
 @media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:670px){.grid{grid-template-columns:1fr}main{width:94%;margin:18px auto;padding:21px 14px}section{padding:16px 10px;margin:16px 0}h1{font-size:26px}button{padding:11px;font-size:14px}.primary{flex:auto}.row strong{width:100%}header{height:62px}}
+
+body.quiz{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.quiz header{height:56px;flex:none}
+.quiz header a{font-size:26px}
+.quiz header svg{height:34px}
+.quiz main{width:min(1240px,95%);margin:clamp(6px,2vh,20px) auto;flex:1;min-height:0;padding:clamp(12px,2vh,24px) 2%;display:grid;grid-template-columns:minmax(0,1fr) 250px;grid-template-rows:auto minmax(0,1fr) auto;gap:14px 22px}
+.quiz .row{grid-column:1/-1}
+.quiz .row strong{max-width:40%;line-height:1.3}
+.quiz section{grid-area:2/1;margin:0;overflow:auto;padding:clamp(12px,2vh,24px) 3%;overflow-wrap:anywhere}
+.quiz h2{margin:5px 0 10px;font-size:18px;line-height:1.35}
+.quiz .opt{margin:0 0 7px;padding:clamp(7px,1.2vh,13px) 14px;line-height:1.35}
+.quiz output{padding:12px 16px;margin-top:10px;line-height:1.45;border-left:3px solid #8660fa}
+.quiz footer{grid-area:3/1;flex-wrap:nowrap}
+.quiz footer button{white-space:nowrap}
+.quiz footer .primary{flex:none}
+.quiz details{grid-area:2/2/4/3;overflow:auto;scrollbar-width:thin;padding:0 5px}
+.quiz summary{margin:0 0 10px;font-weight:650;color:#292945;position:sticky;top:0;background:white;padding:7px 0;z-index:1}
+.numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:4px}
+.numbers button{margin:0;border-radius:9px;padding:0;width:100%;height:clamp(31px,4.5vh,42px);font-size:14px}
+.numbers button[aria-current=true]{outline:2px solid #7445ed;outline-offset:1px}
+kbd{font:12px "Segoe UI",sans-serif;border:1px solid #ffffff80;padding:1px 5px;border-radius:5px;margin-left:6px}
+@media(max-height:760px){
+.quiz header{height:44px}
+.quiz main{gap:9px 16px;margin:8px auto}
+.quiz button:not(.opt){padding-block:8px}
+.quiz section{padding:10px 2%}
+.quiz h2{font-size:17px}
+.quiz .opt,.quiz output{font-size:15px;padding:7px 12px}
+}
+@media(max-width:860px){
+.quiz main{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr) auto;gap:7px;padding:10px;margin:6px auto;border-radius:14px}
+.quiz details{grid-area:2/1;max-height:32dvh}
+.quiz summary{padding:3px 0;margin:0;color:#6639db;font-size:14px}
+.quiz section{grid-area:3/1;padding:10px}
+.quiz footer{grid-area:4/1;gap:4px}
+.quiz .row strong{max-width:100%;width:100%;font-size:15px}
+.quiz .row small,.quiz .row br:first-of-type,kbd{display:none}
+.quiz .row{gap:5px 12px;font-size:14px}
+.quiz .bar progress{display:block}
+.quiz header{height:43px}
+.quiz button:not(.opt){font-size:13px;padding:10px 8px}
+.quiz .opt,.quiz output{font-size:15px;padding:9px}
+.quiz h2{font-size:16px}
+.numbers{grid-template-columns:repeat(auto-fit,minmax(38px,1fr))}
+}
+@media(max-width:370px){.quiz footer button:not(.opt){font-size:12px;padding:10px 5px}}
+@media(max-height:480px){.quiz header,.quiz .row strong{display:none}.quiz main{margin:0 auto;padding:5px 10px;gap:4px}}
 </style>
-<header><a href="./index.html"><svg width="44" height="40" viewBox="0 0 56 48" fill="#3456ff"><path d="M0 16 28 0 34 4 12 16 19 20 41 7 56 16 28 32 22 28 44 16 40 14 19 26ZM8 24l5 3v6l15 8 15-8v-6l5-3v13L28 48 8 37Z"/></svg>STUDY36</a><svg width="66" height="48"><circle cx="22" cy="22" r="21"/><g fill="white"><circle cx="22" cy="17" r="9"/><circle cx="22" cy="41" r="15"/></g><circle cx="37" cy="37" r="10" fill="#ef394b" stroke="white"/><text x="34" y="41" fill="white" font-size="12">1</text><path fill="#636880" d="M54 20h10l-5 5Z"/></svg></header><aside><i></i><i></i></aside><main></main>
+<header><a href=""><svg width="44" height="40" viewBox="0 0 56 48" fill="#3456ff"><path d="M0 16 28 0 34 4 12 16 19 20 41 7 56 16 28 32 22 28 44 16 40 14 19 26ZM8 24l5 3v6l15 8 15-8v-6l5-3v13L28 48 8 37Z"/></svg>STUDY36</a><svg width="66" height="48"><circle cx="22" cy="22" r="21"/><g fill="white"><circle cx="22" cy="17" r="9"/><circle cx="22" cy="41" r="15"/></g><circle cx="37" cy="37" r="10" fill="#ef394b" stroke="white"/><text x="34" y="41" fill="white" font-size="12">1</text><path fill="#636880" d="M54 20h10l-5 5Z"/></svg></header><aside><i></i><i></i></aside><main></main>
 <script src="data.js"></script><script>
 const names=['Nhập môn nghề giáo','Tổng hợp Giáo dục học','Hệ thống & đổi mới giáo dục quốc dân','Tổng ôn số 1 · Mã đề 136','Tổng ôn số 2 · Mã đề 120','Tổng ôn số 3 · Mã đề 157','Đề ôn 2025','Ngân hàng đề · Đề ôn 2024','Đề 1 GDH · Câu hỏi mới','Đề 3 GDH · Mã đề 123','Hồ sơ đối chiếu']
 const main=document.querySelector('main'),icon=d=>'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="'+d+'"/></svg>',clock=icon('M12 2a10 10 0 1 0 .01 0 M12 6v6l4 2'),file=icon('M5 2h10l4 4v16H5z M9 10h6M9 14h6M9 18h4'),esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;')
@@ -22,7 +69,24 @@ let c=j%3
 return `<article onclick="start(${j})"><label style="--c:${['#7141ee','#088e88','#396cca'][c]};--bg:${['#eee8ff','#def9f5','#e6efff'][c]}">${[icon('M2 6l10-4 10 4-10 5z M6 8v6q6 5 12 0V8 M22 6v9'),icon('M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14'),icon('M12 2l10 5-10 5L2 7z M2 12l10 5 10-5 M2 17l10 5 10-5')][c]} ${j===0||j===2?'CHƯƠNG':'PHẦN'} ${String(j+1).padStart(2,'0')}</label><h2>${names[j]}</h2><div class="meta">${file} ${s.length} câu hỏi <span></span>${clock} ~${s.length} phút</div><button>Bắt đầu làm bài ${icon('M4 12h16m-6-6 6 6-6 6')}</button></article>`
 }).join('')+'</div>'
 let j,n,s,a,done,time,timer,end
-function start(id){j=id;s=tests[j];a=[];done=[];time=Date.now();end=false;show(0);timer=setInterval(tick,1000)}
+const wide=matchMedia('(min-width:861px)')
+wide.onchange=()=>{if(s)document.querySelector('details').open=wide.matches}
+function submitAnswer(){
+  if(!end&&!done[n]&&a[n]!=null){done[n]=true;show(n,true)}
+}
+document.addEventListener('keydown',event=>{
+  if(!s||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return
+  if(event.key==='Enter'){
+    if(event.target.closest('button,summary,a')&&!event.target.closest('.opt'))return
+    event.preventDefault()
+    if(!event.repeat)submitAnswer()
+  }else if(event.key==='ArrowLeft'||event.key==='ArrowRight'){
+    event.preventDefault()
+    const next=n+(event.key==='ArrowRight'?1:-1)
+    if(next>=0&&next<s.length)show(next)
+  }
+})
+function start(id){document.body.classList.add('quiz');j=id;s=tests[j];a=[];done=[];time=Date.now();end=false;show(0);timer=setInterval(tick,1000)}
 function tick(){let t=Math.floor((Date.now()-time)/1000);document.querySelector('#time').textContent=[Math.floor(t/60),t%60].map(x=>String(x).padStart(2,'0')).join(':')}
 function finish(){if(done.filter(Boolean).length<s.length&&!confirm('Kết thúc bài? Các câu chưa gửi sẽ không được tính điểm.'))return;clearInterval(timer);end=true;a=a.map((x,i)=>done[i]?x:null);show(0)}
 function explanation(q){
@@ -30,15 +94,34 @@ function explanation(q){
   const source=q.ref||(m?'Tham chiếu trong đề: '+m[1]:'')
   return '<b>Lời giải:</b> '+esc(m?m[2]:q.e)+(source?'<div style="margin-top:10px;font-size:15px;color:#555975">'+esc(source)+'</div>':'')
 }
-function show(i){
+function show(i,submitted=false){
+const listTop=main.querySelector("details")?.scrollTop||0
+const previous=main.querySelector("section")?.scrollTop||0
 let moved=n!==i;n=i
 let q=s[n],k=q.k[0],locked=end||done[n],count=done.filter(Boolean).length,score=s.filter((v,r)=>a[r]===v.k[0]&&done[r]).length
 let elapsed=document.querySelector('#time')?.textContent
-main.innerHTML=`<div class="row"><strong><small>Phần ${j+1} · Giáo dục học</small><br>${names[j]}</strong><div class="bar">${end?'Đúng '+score+'/'+s.length+' câu':'Đã gửi '+count+'/'+s.length}<br><progress max="${s.length}" value="${end?score:count}"></progress></div><div>${clock} <b id="time">${elapsed||'00:00'}</b></div><button onclick="${end?'start(j)':'finish()'}">${end?'Làm lại':'Kết thúc'}</button></div>
+main.innerHTML=`<div class="row"><strong><small>Phần ${j+1} · Giáo dục học</small><br>${names[j]}</strong><div class="bar">${end?'Đúng '+score+'/'+s.length+' câu':'Đã gửi '+count+'/'+s.length}<br><progress max="${s.length}" value="${end?score:count}"></progress></div><div>${clock} <b id="time">${elapsed||'00:00'}</b></div><button onclick="${end?'start(j)':'finish()'}">${end?'Làm lại':count===s.length?'Xem kết quả':'Kết thúc'}</button></div>
 <section><small>Câu ${n+1} / ${s.length}</small><h2>${esc(q.t)}</h2>${q.o.map((x,r)=>`<button class="opt ${a[n]===r?'selected ':''}${locked?r===k?'good':a[n]===r?'bad':'':''}" aria-pressed="${a[n]===r}" ${locked?'disabled':''} onclick="a[n]=${r};show(n)">${esc(x)}</button>`).join('')}
 ${locked?`<output><b style="color:${a[n]===k?'#087553':'#bc2850'}">${a[n]===k?'Chính xác!':a[n]==null?'Chưa trả lời':'Chưa chính xác'}</b><br><b>Đáp án đúng:</b> ${esc(q.o[k])}<br>${explanation(q)}</output>`:''}</section>
-<footer><button onclick="show(n-1)" ${n?'':'disabled'}>← Câu trước</button><button onclick="show(n+1)" ${n===s.length-1?'disabled':''}>Câu sau →</button>${locked?`<button class="primary" onclick="${end?'location.reload()':count===s.length?'finish()':'show(s.findIndex((_,r)=>!done[r]))'}">${end?'Trang chủ':count===s.length?'Xem kết quả':'Câu chưa gửi'}</button>`:`<button class="primary" ${a[n]==null?'disabled':''} onclick="done[n]=true;show(n)">Gửi câu trả lời</button>`}</footer>
-<details><summary>Danh sách câu hỏi</summary>${s.map((v,r)=>`<button class="${done[r]?a[r]===v.k[0]?'good':'bad':r===n||a[r]!=null?'active':''}" onclick="show(${r})">${r+1}</button>`).join('')}</details>`
-if(!end)tick();if(moved)scrollTo(0,0)
+<footer><button onclick="show(n-1)" ${n?'':'disabled'}>← Câu trước</button>
+${locked?'':`<button class="primary" ${a[n]==null?'disabled':''} onclick="submitAnswer()">Gửi câu trả lời<kbd>Enter</kbd></button>`}
+${end&&n===s.length-1?'<button class="primary" onclick="location.reload()">Trang chủ</button>':`<button class="${locked?'primary':''}" onclick="${n===s.length-1?'finish()':'show(n+1)'}">${n===s.length-1?'Xem kết quả':'Câu sau →'}</button>`}</footer>
+<details ${wide.matches?'open':''}><summary>Danh sách câu hỏi</summary><div class="numbers">${s.map((v,r)=>`<button aria-current="${n===r}" class="${done[r]?a[r]===v.k[0]?'good':'bad':r===n||a[r]!=null?'active':''}" onclick="show(${r})">${r+1}</button>`).join('')}</div></details>`
+if(!end)tick()
+const panel=main.querySelector('section')
+if(!moved)panel.scrollTop=previous
+if(submitted){
+ const feedback=panel.querySelector('output')
+ feedback.scrollIntoView({block:feedback.offsetHeight>panel.clientHeight?'start':'nearest'})
+}
+const list=main.querySelector('details')
+if(list.open){
+ const current=list.querySelector('[aria-current=true]')
+ list.scrollTop=listTop
+ const offset=current.getBoundingClientRect().top-list.getBoundingClientRect().top
+ if(offset<list.querySelector('summary').offsetHeight+4||offset+current.offsetHeight+4>list.clientHeight){
+   list.scrollTop+=offset-list.clientHeight/2
+ }
+}
 }
 </script></html>

@@ -11,6 +11,8 @@ Bộ đề gồm 703 câu hỏi chia thành 11 phần theo tài liệu Tổng ô
 3. Mở **Danh sách câu hỏi** để chuyển nhanh giữa các câu.
 4. Nhấn **Kết thúc** để xem điểm. Câu chưa gửi không được tính điểm.
 
+Dùng **Enter** để gửi phương án đã chọn, **←** để về câu trước và **→** để sang câu sau. Danh sách câu nằm bên phải trên máy tính và có thể mở phía trên câu hỏi trên màn hình nhỏ.
+
 Tiến độ chỉ được lưu trong phiên làm bài và sẽ mất khi tải lại trang. Biểu tượng tài khoản chỉ dùng để minh họa.
 
 ## Chạy và cập nhật
