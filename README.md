@@ -1,4 +1,4 @@
-# STUDY5 · Trắc nghiệm Giáo dục học
+# STUDY36 · Trắc nghiệm Giáo dục học
 
 [**Mở trang làm bài**](https://beclone.github.io/STUDY36/)
 
