@@ -25,14 +25,14 @@ body.quiz{height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .quiz .opt{font-size:18px;margin:0 0 9px;padding:clamp(11px,1.6vh,16px) 17px;line-height:1.4}
 .quiz output{font-size:18px;padding:16px 19px;margin-top:14px;line-height:1.5;border-left:3px solid #8660fa}
 .quiz footer{grid-area:3/1;flex-wrap:nowrap}
-.quiz footer button{white-space:nowrap}
+.quiz footer button{white-space:nowrap;border-radius:11px;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:20px}
 .quiz footer .primary{flex:none}
 .quiz details{grid-area:2/2/4/3;overflow:auto;scrollbar-width:thin;padding:0 5px}
 .quiz summary{margin:0 0 10px;font-weight:650;color:#292945;position:sticky;top:0;background:white;padding:7px 0;z-index:1}
 .numbers{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;padding:4px}
 .numbers button{margin:0;border-radius:9px;padding:0;width:100%;height:clamp(31px,4.5vh,42px);font-size:14px}
 .numbers button[aria-current=true]{outline:2px solid #7445ed;outline-offset:1px}
-kbd{font:12px "Segoe UI",sans-serif;border:1px solid #ffffff80;padding:1px 5px;border-radius:5px;margin-left:6px}
+kbd{display:inline-flex;align-items:center;justify-content:center;height:20px;font:12px/1 "Segoe UI",sans-serif;border:1px solid #ffffff80;padding:0 6px;border-radius:4px}
 @media(max-height:760px){
 .quiz header{height:44px}
 .quiz main{gap:9px 16px;margin:8px auto}
